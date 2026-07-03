@@ -157,4 +157,86 @@ Importe os sub-agentes antes do gerente para que os `ToolWorkflow` encontrem os 
 
 ---
 
-[← Voltar ao índice](../README.md)
+<details>
+<summary>🇺🇸 English</summary>
+
+# 📱 Multi-Agent Telegram Support — Google Gemini
+
+> A manager agent on Telegram that receives text and **audio** messages (with automatic transcription), interprets the customer's intent and delegates to the correct specialized sub-agent — finance, customer success or support.
+
+## 📌 What this system does
+
+A **Manager Agent** receives all Telegram messages, automatically transcribes audio and decides which sub-agent should respond. Each sub-agent specializes in one area and has access to its own tools.
+
+### Full flow
+```
+Customer sends a message (text or audio)
+    → Manager transcribes audio (if needed)
+    → Manager interprets intent with Gemini
+    → Delegates to the correct sub-agent
+    → Replies to the customer on Telegram
+```
+
+## 🗂️ Included workflows
+
+| File | Agent | Responsibility | Nodes |
+|---|---|---|---|
+| `01-agente-gerente.json` | **Manager** | Telegram input, audio transcription, routing | 13 |
+| `02-agente-financeiro.json` | **Finance** | Queries financial data in Google Sheets | 5 |
+| `03-agente-sucesso-cliente.json` | **Customer Success** | Creates events in Google Calendar | 5 |
+| `04-agente-suporte-duvidas.json` | **Support** | Answers general questions with AI | 4 |
+
+**Total: 27 nodes**
+
+## 🏗️ Architecture
+
+```
+Telegram Bot
+     │
+     ▼
+┌──────────────────────────┐
+│   01 · Manager Agent     │
+│   ├── Text → direct      │
+│   └── Audio → Transcribe │
+│       (Gemini STT)       │
+└───────────┬──────────────┘
+            │ ToolWorkflow
+   ┌─────────┼──────────────┐
+   ▼         ▼              ▼
+┌────────┐ ┌──────────┐ ┌────────┐
+│  02    │ │   03     │ │   04   │
+│Finance │ │Customer  │ │Support │
+│        │ │Success   │ │        │
+└───┬────┘ └────┬─────┘ └────────┘
+    │           │
+    ▼           ▼
+ Google      Google
+ Sheets     Calendar
+```
+
+## 🔧 Integrations
+
+| Service | Use |
+|---|---|
+| **Telegram Bot** | Input channel (text + audio) |
+| **Google Gemini** | LLM for all agents + audio transcription |
+| **Google Sheets** | Financial database (Finance Agent) |
+| **Google Calendar** | Event and appointment creation (CS Agent) |
+| **Memory Buffer** | Per-user conversation context |
+
+## 📊 System metrics
+
+| Metric | Value |
+|---|---|
+| Total workflows | 4 |
+| Total nodes | 27 |
+| LLM | Google Gemini |
+| Channel | Telegram |
+| Audio support | Yes (automatic transcription) |
+| Specialized agents | 3 |
+
+</details>
+
+---
+
+[← Back to profile](https://github.com/Dimitrearaujo)

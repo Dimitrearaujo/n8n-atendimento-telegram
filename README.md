@@ -1,6 +1,8 @@
 # 📱 Atendimento Multi-Agentes via Telegram — Google Gemini
 
 > Agente gerente no Telegram que recebe mensagens de texto e **áudio** (com transcrição automática), interpreta a intenção do cliente e delega para o sub-agente especializado correto — financeiro, sucesso do cliente ou suporte.
+>
+> Feito a partir de aula da Hashtag Treinamentos, com adaptações minhas.
 
 [![n8n](https://img.shields.io/badge/n8n-workflow-orange?logo=n8n)](https://n8n.io)
 [![Gemini](https://img.shields.io/badge/Google_Gemini-IA-4285F4?logo=google)](https://ai.google.dev)
@@ -163,6 +165,8 @@ Importe os sub-agentes antes do gerente para que os `ToolWorkflow` encontrem os 
 # 📱 Multi-Agent Telegram Support — Google Gemini
 
 > A manager agent on Telegram that receives text and **audio** messages (with automatic transcription), interprets the customer's intent and delegates to the correct specialized sub-agent — finance, customer success or support.
+>
+> Built from a Hashtag Treinamentos class, with my own adaptations.
 
 ## 📌 What this system does
 
